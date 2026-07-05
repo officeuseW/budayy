@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>for you 🎀</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ambient layers, present on every page -->
+<div class="grain"></div>
+<div class="floaters" id="floaters"></div>
+<canvas class="fx-canvas" id="fxCanvas"></canvas>
+
+<div class="app" id="app">
+
+  <!-- ============ PAGE 1 — PASSCODE ============ -->
+  <section class="page active" id="page-1">
+    <div class="page-inner glass" style="padding:44px 32px;">
+      <div class="lock-icon">🔒</div>
+      <p class="eyebrow">private &amp; just for you</p>
+      <h1 class="title">Enter the passcode</h1>
+      <div class="pin-dots" id="pinDots">
+        <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+      </div>
+      <p class="pin-error" id="pinError">&nbsp;</p>
+      <div class="keypad" id="keypad"></div>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 2 ============ -->
+  <section class="page" id="page-2" data-tap="true">
+    <div class="page-inner">
+      <p class="eyebrow">✨ psst ✨</p>
+      <h1 class="title-hand">Hellow Mister 😏</h1>
+      <p class="subtitle">something soft landed in your hands. keep going.</p>
+      <p class="tap-hint">Tap anywhere to continue ✨</p>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 3 ============ -->
+  <section class="page" id="page-3" data-tap="true">
+    <div class="page-inner">
+      <h1 class="title-hand" style="font-size:2.6rem;">For the most special person ❤️</h1>
+      <p class="tap-hint">Tap anywhere to continue ✨</p>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 4 — LETTER ============ -->
+  <section class="page" id="page-4">
+    <div class="page-inner">
+      <p class="eyebrow">a little letter</p>
+      <div class="envelope-wrap">
+        <div class="envelope" id="envelope">
+          <div class="envelope-seal">💌</div>
+        </div>
+      </div>
+      <p class="tap-hint" id="envelopeHint">Tap the envelope to open it</p>
+      <div class="letter-paper" id="letterPaper"><span id="letterText"></span><span class="type-cursor" id="typeCursor">&nbsp;</span></div>
+      <button class="pill-btn" id="letterNextBtn" style="display:none;margin-top:6px;">Continue</button>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 5 — HEART ANIMATION PLACEHOLDER ============ -->
+  <section class="page" id="page-5">
+    <div class="page-inner">
+      <p class="eyebrow">a moment, just for a heartbeat</p>
+      <!-- ============================================================
+           PASTE YOUR CUSTOM HEART ANIMATION HERE.
+           Replace the .heart-placeholder div below with your own
+           markup / canvas / lottie / svg animation.
+      ============================================================ -->
+      <div class="heart-placeholder" id="heartPlaceholder">
+        💗<br><br>Reserved space for your custom heart animation.<br>Drop your code where this block is.
+      </div>
+      <button class="pill-btn" id="page5NextBtn" style="margin-top:8px;">Continue</button>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 6 — SWIPE CARDS ============ -->
+  <section class="page" id="page-6">
+    <div class="page-inner">
+      <p class="eyebrow">reasons i love you</p>
+      <div class="card-stack" id="cardStack"></div>
+      <div class="swipe-controls">
+        <button class="swipe-btn" id="swipeLeftBtn">↺</button>
+        <button class="swipe-btn" id="swipeRightBtn">❤️</button>
+      </div>
+      <div class="dots-progress" id="cardDots"></div>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 7 — BIRTHDAY WISHES / CALENDAR ============ -->
+  <section class="page" id="page-7" data-tap="true">
+    <div class="page-inner">
+      <p class="eyebrow">mark the date</p>
+      <h1 class="title">Happy Birthday 🎈</h1>
+      <div class="calendar-card">
+        <div class="calendar-month">July 2008</div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </div>
+      <p class="tap-hint">Tap anywhere to continue ✨</p>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 8 — CAKE ============ -->
+  <section class="page" id="page-8">
+    <div class="page-inner">
+      <p class="eyebrow">blow the candles</p>
+      <div class="cake-wrap">
+        <svg class="cake" viewBox="0 0 260 220" id="cakeSvg">
+          <rect x="30" y="140" width="200" height="60" rx="14" fill="#F6C9D3"/>
+          <rect x="30" y="140" width="200" height="16" rx="8" fill="#fff" opacity="0.6"/>
+          <rect x="50" y="90" width="160" height="55" rx="14" fill="#EADFC9"/>
+          <rect x="50" y="90" width="160" height="14" rx="7" fill="#fff" opacity="0.6"/>
+          <rect x="75" y="55" width="110" height="40" rx="12" fill="#DCD3EF"/>
+          <g id="candles">
+            <g class="candle" data-lit="true" transform="translate(95,20)">
+              <rect x="-3" y="10" width="6" height="26" fill="#E893A6"/>
+              <ellipse class="flame" cx="0" cy="6" rx="5" ry="9" fill="#FFB74D"/>
+            </g>
+            <g class="candle" data-lit="true" transform="translate(130,14)">
+              <rect x="-3" y="10" width="6" height="30" fill="#B9A8DE"/>
+              <ellipse class="flame" cx="0" cy="6" rx="5" ry="9" fill="#FFB74D"/>
+            </g>
+            <g class="candle" data-lit="true" transform="translate(165,20)">
+              <rect x="-3" y="10" width="6" height="26" fill="#C9A468"/>
+              <ellipse class="flame" cx="0" cy="6" rx="5" ry="9" fill="#FFB74D"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <p class="wish-text" id="wishText" style="opacity:0;">Make a wish.</p>
+      <p class="tap-hint" id="cakeHint">Tap each candle to blow it out</p>
+      <button class="pill-btn" id="page8NextBtn" style="display:none;margin-top:6px;">Continue</button>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 9 — GIFT BOXES ============ -->
+  <section class="page" id="page-9">
+    <div class="page-inner">
+      <p class="eyebrow">secret gifts</p>
+      <h1 class="title">Open them, one by one</h1>
+      <div class="gifts-row">
+        <div>
+          <div class="gift-box" data-gift="1">
+            <div class="box-lid"></div>
+            <div class="box-body"><div class="ribbon-v"></div></div>
+          </div>
+          <div class="label">Gift 1</div>
+        </div>
+        <div>
+          <div class="gift-box" data-gift="2">
+            <div class="box-lid"></div>
+            <div class="box-body"><div class="ribbon-v"></div></div>
+          </div>
+          <div class="label">Gift 2</div>
+        </div>
+        <div>
+          <div class="gift-box" data-gift="3">
+            <div class="box-lid"></div>
+            <div class="box-body"><div class="ribbon-v"></div></div>
+          </div>
+          <div class="label">Gift 3</div>
+        </div>
+      </div>
+      <button class="pill-btn" id="page9NextBtn" style="margin-top:10px;">Continue</button>
+    </div>
+  </section>
+
+  <!-- polaroid reveal overlay, shared by all 3 gifts -->
+  <div class="polaroid-overlay" id="polaroidOverlay">
+    <div style="display:flex; flex-direction:column; align-items:center;">
+      <div class="polaroid">
+        <div class="tape"></div>
+        <img id="polaroidImg" src="" alt="gift photo">
+        <div class="caption" id="polaroidCaption"></div>
+      </div>
+      <div class="polaroid-message" id="polaroidMessage"></div>
+    </div>
+  </div>
+
+  <!-- ============ PAGE 10 — NIGHT SKY ============ -->
+  <section class="page night" id="page-10" data-tap="true">
+    <div class="sky" id="sky">
+      <div class="moon"></div>
+    </div>
+    <div class="page-inner" style="position:relative; z-index:2;">
+      <p class="night-caption">a heart, written in stars</p>
+      <p class="tap-hint" style="color:#e3d8ff;">Tap anywhere to continue ✨</p>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 11 — LOVE COUPONS ============ -->
+  <section class="page" id="page-11">
+    <div class="page-inner">
+      <p class="eyebrow">redeem one, only one</p>
+      <h1 class="title">Love Coupons</h1>
+      <div class="coupons-grid" id="couponsGrid"></div>
+      <div id="couponFinalWrap"></div>
+      <button class="pill-btn ghost" id="page11NextBtn" style="margin-top:16px;">Continue anyway</button>
+    </div>
+  </section>
+
+  <!-- ============ PAGE 13 — LIVE COUNTER ============ -->
+  <section class="page" id="page-12" data-tap="true">
+    <div class="page-inner">
+      <p class="eyebrow">since 16 august</p>
+      <h1 class="title">We've known each other for</h1>
+      <div class="counter-grid" id="counterGrid">
+        <div class="counter-cell"><div class="counter-num" id="cDays">0</div><div class="counter-label">Days</div></div>
+        <div class="counter-cell"><div class="counter-num" id="cHours">0</div><div class="counter-label">Hours</div></div>
+        <div class="counter-cell"><div class="counter-num" id="cMins">0</div><div class="counter-label">Minutes</div></div>
+        <div class="counter-cell"><div class="counter-num" id="cSecs">0</div><div class="counter-label">Seconds</div></div>
+      </div>
+      <p class="tap-hint">Tap anywhere to continue ✨</p>
+    </div>
+  </section>
+
+  <!-- ============ FINAL PAGE ============ -->
+  <section class="page final-black" id="page-13">
+    <div class="page-inner" id="finalInner">
+      <p class="final-fade-text" id="finalWait">Wait...</p>
+    </div>
+  </section>
+
+</div><!-- /.app -->
+
+<!-- panda assistant, fixed across the whole experience -->
+<div class="panda-bubble" id="pandaBubble"></div>
+<div class="panda" id="panda">🐼</div>
+
+<script src="script.js"></script>
+</body>
+</html>
